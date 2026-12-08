@@ -2,6 +2,20 @@
 
 A clean, low-latency desktop piano and contextual SATB choir instrument built in Rust with **GPUI** (`gpui-ce`) and a real-time polyphonic **`cpal`** synthesizer.
 
+## Download
+
+Download the latest prebuilt release for your platform from [GitHub Releases](https://github.com/Rabin18Glan/piano-keyboard/releases):
+
+| Platform | Package | Direct Download |
+| --- | --- | --- |
+| **Linux (x86_64)** | Debian / Ubuntu `.deb` | [piano-keyboard-linux-amd64.deb](https://github.com/Rabin18Glan/piano-keyboard/releases/latest/download/piano-keyboard-linux-amd64.deb) |
+| **Windows (x64)** | Standalone `.exe` | [piano-keyboard-windows-x64.exe](https://github.com/Rabin18Glan/piano-keyboard/releases/latest/download/piano-keyboard-windows-x64.exe) |
+| **macOS (Apple Silicon)** | Disk Image `.dmg` | [piano-keyboard-macos-arm64.dmg](https://github.com/Rabin18Glan/piano-keyboard/releases/latest/download/piano-keyboard-macos-arm64.dmg) |
+
+- **Linux install:** `sudo apt install ./piano-keyboard-linux-amd64.deb` then launch **Piano** from your app menu or run `piano-keyboard`.
+- **Windows:** Double-click `piano-keyboard-windows-x64.exe`.
+- **macOS:** Open `piano-keyboard-macos-arm64.dmg` and drag **Piano.app** into **Applications**.
+
 ## Features
 
 - **Low-Latency Keyboard Playback** — 128-frame (~2.7 ms at 48 kHz) audio buffer selection, PipeWire low-latency quantum (`128/48000`), optimized local DSP (`opt-level = 2`), instant audio dispatch on key-down, 32-voice polyphony, and stuck-note protection across octave shifts and window focus changes.
@@ -33,7 +47,7 @@ src/
 └── ui/          # Minimal Zinc GPUI components (header, chord_deck, choir_deck, keyboard, footer, theme)
 ```
 
-## Running
+## Building Locally
 
 ```bash
 ./run.sh
@@ -49,4 +63,13 @@ Run tests:
 
 ```bash
 cargo test
+```
+
+## Creating a Release
+
+Pushing a version tag matching `v*` automatically triggers `.github/workflows/release.yml`, which builds `.deb`, `.exe`, and `.dmg` packages and publishes them to GitHub Releases:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
 ```
