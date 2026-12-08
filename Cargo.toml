@@ -1,0 +1,18 @@
+[package]
+name = "piano-keyboard"
+version = "0.1.0"
+edition = "2024"
+description = "A native GPUI piano keyboard application playable with your computer keyboard"
+
+[dependencies]
+gpui = { package = "gpui-ce", version = "0.3.0" }
+gpui_platform = { package = "gpui_ce_platform", version = "0.3.0" }
+cpal = "0.18.2"
+crossbeam-channel = "0.5"
+
+# Optimize our local DSP audio core even in dev builds while keeping dependencies fast to build.
+[profile.dev]
+opt-level = 2
+
+[profile.dev.package."*"]
+opt-level = 0

@@ -1,74 +1,52 @@
-# React + TypeScript + Vite
+# Piano
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A clean, low-latency desktop piano and contextual SATB choir instrument built in Rust with **GPUI** (`gpui-ce`) and a real-time polyphonic **`cpal`** synthesizer.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Low-Latency Keyboard Playback** — 128-frame (~2.7 ms at 48 kHz) audio buffer selection, PipeWire low-latency quantum (`128/48000`), optimized local DSP (`opt-level = 2`), instant audio dispatch on key-down, 32-voice polyphony, and stuck-note protection across octave shifts and window focus changes.
+- **5 Focused Instruments** (`Tab` or top segmented switcher): **Piano**, **Rhodes**, **Synth**, **Organ**, and **Choir**.
+- **Relative Chords** — pick any of the 12 roots (`C`..`B`), switch **Major** / **Minor**, and choose **Triad** (`C Dm Em F G Am Bdim C`), **7th**, or **Spread** voicings. Trigger chords with `1`–`8` (or `F1`–`F8` anytime) or click/drag the 8 chord cards. Includes an optional **Scale Guide** overlay on the keys.
+- **Contextual SATB Choir (Choir preset only)** — when **Choir** is selected, a dedicated SATB bar appears for **Soprano**, **Alto**, **Tenor**, and **Bass** voice creation in your chosen key & scale, with **Aah / Ooh / Ohh** formant vowels and **Keys: Scale SATB** vs **Solo** mode. Other instruments stay pure piano/synth without choir interference.
 
-## React Compiler
+## Shortcuts
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Shortcut | Action |
+| --- | --- |
+| `1`–`8` (or `F1`–`F8`) | Play the 8 relative chords (`I`–`VIII`) |
+| `` ` `` (backtick) | Toggle `1`–`8` between chords and piano keys |
+| `Z–M`, `Q–U`, `I–]` (+ sharp row) | Play piano notes |
+| `Shift` + key | Higher velocity accent |
+| `Space` (hold) | Sustain pedal |
+| `←` / `→` | Shift octave down / up |
+| `↑` / `↓` | Adjust volume |
+| `Tab` | Switch instrument (`Piano` → `Rhodes` → `Synth` → `Organ` → `Choir`) |
+| `Esc` | Silence all notes |
 
-## Expanding the ESLint configuration
+## Architecture
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```text
+src/
+├── main.rs      # GPUI window bootstrap
+├── music/       # MIDI notes, chord detection, relative chords, SATB voicing, keymaps
+├── audio/       # Real-time polyphonic synth, formant choir DSP, low-latency cpal stream
+└── ui/          # Minimal Zinc GPUI components (header, chord_deck, choir_deck, keyboard, footer, theme)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Running
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+./run.sh
 ```
-# piano-keyboard
+
+Or with system `-dev` libraries installed directly:
+
+```bash
+cargo run --release
+```
+
+Run tests:
+
+```bash
+cargo test
+```
