@@ -2,6 +2,8 @@
 
 A clean, low-latency desktop piano and contextual SATB choir instrument built in Rust with **GPUI** (`gpui-ce`) and a real-time polyphonic **`cpal`** synthesizer.
 
+![Piano application screenshot](assets/screenshot.png)
+
 ## Download
 
 Download the latest prebuilt release for your platform from [GitHub Releases](https://github.com/Rabin18Glan/piano-keyboard/releases):
